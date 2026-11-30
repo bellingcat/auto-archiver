@@ -1,7 +1,7 @@
 # Platform Status
 
-Last run: 2026-11-23T06:13:07.774747+00:00  
-Auto Archiver version: 1.3.1
+Last run: 2026-11-30T06:13:44.119646+00:00  
+Auto Archiver version: 1.4.0
 
 | Platform | Content Type | Config | Accessible | Archived |
 |----------|-------------|--------|------------|----------|
