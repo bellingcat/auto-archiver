@@ -1,6 +1,6 @@
 # Platform Status
 
-Last run: 2026-12-07T06:13:45.375323+00:00  
+Last run: 2026-12-14T06:16:53.366944+00:00  
 Auto Archiver version: 1.4.0
 
 | Platform | Content Type | Config | Accessible | Archived |
@@ -18,7 +18,7 @@ Auto Archiver version: 1.4.0
 | truthsocial | text_only | barebones | :x: | :x: |
 | truthsocial | image | barebones | :x: | :x: |
 | truthsocial | multi_image | barebones | :x: | :x: |
-| facebook | video | barebones | :white_check_mark: | :white_check_mark: |
+| facebook | video | barebones | :x: | :x: |
 | facebook | image | barebones | :white_check_mark: | :white_check_mark: |
 | facebook | text_only | barebones | :white_check_mark: | :white_check_mark: |
 | instagram | video | barebones | :white_check_mark: | :white_check_mark: |
