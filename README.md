@@ -1,6 +1,6 @@
 # Platform Status
 
-Last run: 2026-12-14T06:16:53.366944+00:00  
+Last run: 2026-12-21T06:12:00.979009+00:00  
 Auto Archiver version: 1.4.0
 
 | Platform | Content Type | Config | Accessible | Archived |
@@ -12,13 +12,13 @@ Auto Archiver version: 1.4.0
 | bluesky | single_image | barebones | :white_check_mark: | :white_check_mark: |
 | bluesky | text_only | barebones | :white_check_mark: | :white_check_mark: |
 | twitter | video | barebones | :white_check_mark: | :white_check_mark: |
-| twitter | sensitive_photo | barebones | :white_check_mark: | :white_check_mark: |
+| twitter | sensitive_photo | barebones | :x: | :x: |
 | twitter | text_only | barebones | :white_check_mark: | :white_check_mark: |
 | truthsocial | video | barebones | :x: | :x: |
 | truthsocial | text_only | barebones | :x: | :x: |
 | truthsocial | image | barebones | :x: | :x: |
 | truthsocial | multi_image | barebones | :x: | :x: |
-| facebook | video | barebones | :x: | :x: |
+| facebook | video | barebones | :white_check_mark: | :white_check_mark: |
 | facebook | image | barebones | :white_check_mark: | :white_check_mark: |
 | facebook | text_only | barebones | :white_check_mark: | :white_check_mark: |
 | instagram | video | barebones | :white_check_mark: | :white_check_mark: |
