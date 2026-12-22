@@ -37,9 +37,9 @@ class ThumbnailEnricher(Enricher):
 
                 try:
                     probe = ffmpeg.probe(m.filename)
-                    duration = float(
-                        next(stream for stream in probe["streams"] if stream["codec_type"] == "video")["duration"]
-                    )
+                    stream = next(stream for stream in probe["streams"] if stream["codec_type"] == "video")
+                    # WebM and MKV only report the duration on the container
+                    duration = float(stream["duration"] if "duration" in stream else probe["format"]["duration"])
                     to_enrich.media[m_id].set("duration", duration)
                 except Exception as e:
                     logger.warning(f"Failed to get duration with FFMPEG from {m.filename}: {e}")
