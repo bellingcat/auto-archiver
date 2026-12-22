@@ -137,6 +137,21 @@ def test_uses_existing_duration_on_exception(thumbnail_enricher, metadata_with_v
     assert mock_ffmpeg_environment["mock_output"].run.call_count == 3
 
 
+def test_enrich_uses_container_duration(thumbnail_enricher, metadata_with_video, mock_ffmpeg_environment, mocker):
+    # WebM and MKV only report a duration for the container, not for the video stream
+    mock_logger = mocker.patch("auto_archiver.utils.custom_logger.logger.warning")
+    mock_ffmpeg_environment["mock_probe"].return_value = {
+        "streams": [{"codec_type": "video"}],
+        "format": {"duration": "3.008000"},
+    }
+
+    thumbnail_enricher.enrich(metadata_with_video)
+
+    mock_logger.assert_not_called()
+    assert metadata_with_video.media[0].get("duration") == 3.008
+    assert len(metadata_with_video.media[0].get("thumbnails")) == 3
+
+
 def test_enrich_metadata_structure(thumbnail_enricher, metadata_with_video, mock_ffmpeg_environment, mocker):
     fake_duration = 120
     mocker.patch("ffmpeg.probe", return_value={"streams": [{"codec_type": "video", "duration": str(fake_duration)}]})

@@ -114,9 +114,12 @@ class Media:
         # checks for video streams with ffmpeg, or min file size for a video
         # self.is_video() should be used together with this method
         try:
-            streams = ffmpeg.probe(self.filename, select_streams="v")["streams"]
+            probe = ffmpeg.probe(self.filename, select_streams="v")
+            streams = probe["streams"]
             logger.debug(f"Streams for {self.filename}: {streams}")
-            return any(s.get("duration_ts", 0) > 0 for s in streams)
+            # WebM and MKV streams have no duration of their own, only the container does
+            container_duration = float(probe.get("format", {}).get("duration", 0))
+            return any(s.get("duration_ts", container_duration) > 0 for s in streams)
         except Error:
             return False  # ffmpeg errors when reading bad files
         except Exception as e:
