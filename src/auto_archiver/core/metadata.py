@@ -141,9 +141,10 @@ class Metadata:
             if isinstance(ts, str):
                 ts = datetime.datetime.fromisoformat(ts)
             elif isinstance(ts, float):
-                ts = datetime.datetime.fromtimestamp(ts)
+                ts = datetime.datetime.fromtimestamp(ts, tz=datetime.timezone.utc)
             if utc:
-                ts = ts.replace(tzinfo=datetime.timezone.utc)
+                # a timestamp without a timezone is assumed to be in UTC already
+                ts = ts.astimezone(datetime.timezone.utc) if ts.tzinfo else ts.replace(tzinfo=datetime.timezone.utc)
             return ts.isoformat() if iso else ts
         except Exception as e:
             logger.error(f"Unable to parse timestamp {ts}: {e}")
