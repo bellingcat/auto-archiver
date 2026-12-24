@@ -102,6 +102,24 @@ def test_remove_duplicate_skips_missing_files(basic_metadata, media_file, tmp_pa
     assert basic_metadata.get_media_by_id("valid") == valid
 
 
+@pytest.mark.parametrize(
+    "timestamp,expected",
+    [
+        ("2026-12-24T00:31:41+09:00", "2026-12-23T15:31:41+00:00"),
+        ("2026-12-23T15:31:41Z", "2026-12-23T15:31:41+00:00"),
+        ("2026-12-23T15:31:41", "2026-12-23T15:31:41+00:00"),
+    ],
+)
+def test_get_timestamp_converts_to_utc(timestamp, expected, kyiv_timezone):
+    m = Metadata().set_timestamp(timestamp)
+    assert m.get_timestamp() == expected
+    assert m.get_timestamp(iso=False) == datetime.fromisoformat(expected)
+
+
+def test_get_timestamp_from_number(kyiv_timezone):
+    assert Metadata().set("timestamp", 1672574400.0).get_timestamp() == "2023-01-01T12:00:00+00:00"
+
+
 def test_success():
     m = Metadata()
     assert not m.is_success()

@@ -79,7 +79,7 @@ def get_datetime_from_str(dt_str: str, fmt: str | None = None, dayfirst=True) ->
 def get_timestamp(ts, utc=True, iso=True, dayfirst=True) -> str | datetime | None:
     """Consistent parsing of timestamps.
     Args:
-         If utc=True, the timezone is set to UTC,
+         If utc=True, the timestamp is converted to UTC (it is assumed to be in UTC already if it has no timezone),
          if iso=True, the output is an iso string
          Use dayfirst to signify between date formats which put the date vs month first:
          e.g. DD/MM/YYYY vs MM/DD/YYYY
@@ -90,9 +90,9 @@ def get_timestamp(ts, utc=True, iso=True, dayfirst=True) -> str | datetime | Non
         if isinstance(ts, str):
             ts = parse_dt(ts, dayfirst=dayfirst)
         if isinstance(ts, (int, float)):
-            ts = datetime.fromtimestamp(ts)
+            ts = datetime.fromtimestamp(ts, tz=timezone.utc)
         if utc:
-            ts = ts.replace(tzinfo=timezone.utc)
+            ts = ts.astimezone(timezone.utc) if ts.tzinfo else ts.replace(tzinfo=timezone.utc)
         if iso:
             return ts.isoformat()
         return ts
@@ -102,7 +102,7 @@ def get_timestamp(ts, utc=True, iso=True, dayfirst=True) -> str | datetime | Non
 
 
 def get_current_timestamp() -> str:
-    return get_timestamp(datetime.now())
+    return get_timestamp(datetime.now(timezone.utc))
 
 
 def ydl_entry_to_filename(ydl, entry: dict) -> str:
