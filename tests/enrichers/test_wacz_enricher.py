@@ -94,6 +94,53 @@ def test_enrich_subprocess_exception(wacz_enricher, mocker, tmp_path) -> None:
     assert result is False
 
 
+@pytest.mark.parametrize("crawl_error", [None, Exception("fail")])
+def test_profile_copy_removed_after_crawl(wacz_enricher, mocker, tmp_path, crawl_error) -> None:
+    """The per-crawl profile copy exists during the crawl and is always removed afterwards."""
+    profile = tmp_path / "source-profile.tar.gz"
+    profile.write_bytes(b"profile")
+    home = tmp_path / "crawls"
+    home.mkdir()
+    wacz_enricher.profile = str(profile)
+    wacz_enricher.use_docker = True
+    wacz_enricher.docker_in_docker = False
+    wacz_enricher.browsertrix_home_host = wacz_enricher.browsertrix_home_container = str(home)
+
+    def crawl(cmd, **kwargs):
+        copy_name = os.path.basename(cmd[cmd.index("--profile") + 1])
+        assert (home / copy_name).read_bytes() == b"profile"
+        if crawl_error:
+            raise crawl_error
+
+    mock_run = mocker.patch("subprocess.run", side_effect=crawl)
+    mock_error = mocker.patch("auto_archiver.utils.custom_logger.logger.error")
+    wacz_enricher.enrich(Metadata().set_url("https://example.com"))
+
+    mock_run.assert_called_once()
+    assert [c.args[0] for c in mock_error.call_args_list] == (["WACZ generation failed: fail"] if crawl_error else [])
+    assert list(home.glob("profile-*")) == []
+    assert profile.exists()
+
+
+def test_partial_profile_copy_removed(wacz_enricher, mocker, tmp_path) -> None:
+    """A copy that fails halfway (e.g. disk full) does not leave a truncated file behind."""
+    wacz_enricher.profile = "source-profile.tar.gz"
+    wacz_enricher.use_docker = True
+    wacz_enricher.docker_in_docker = False
+    wacz_enricher.browsertrix_home_host = wacz_enricher.browsertrix_home_container = str(tmp_path)
+
+    def partial_copy(src, dst):
+        with open(dst, "wb") as f:
+            f.write(b"par")
+        raise OSError("No space left on device")
+
+    mocker.patch("shutil.copyfile", side_effect=partial_copy)
+    mock_run = mocker.patch("subprocess.run")
+    assert wacz_enricher.enrich(Metadata().set_url("https://example.com")) is False
+    mock_run.assert_not_called()
+    assert list(tmp_path.glob("profile-*")) == []
+
+
 def test_extract_media(wacz_enricher, metadata, tmp_path, mocker) -> None:
     """Test extract_media_from_wacz extracts screenshot media."""
     wacz_enricher.tmp_dir = str(tmp_path)
