@@ -52,9 +52,24 @@ logging:
     format: json
 ```
 
-When the Auto Archiver is writing logs it will include context about specific tasks, so if you are archiving a URL from a Google Sheet, both the URL (and a unique `trace_id` for that URL's archiving attempt) and the Spreadsheet name and row will be included in the logs. This is useful for debugging and understanding what the Auto Archiver is doing.
+When the Auto Archiver is writing logs it will include context about specific tasks, so if you are archiving a URL from a Google Sheet, both the URL (and a unique `trace` for that URL's archiving attempt) and the Spreadsheet name and row will be included in the logs. This is useful for debugging and understanding what the Auto Archiver is doing.
 
 Using JSON allows you to easily parse the logs and extract specific information, tools like [`jq`](https://jqlang.org/) can be used to filter and search through the logs.
+
+### Checking what was archived
+
+At `INFO` or `DEBUG`, use the `trace` field to match attempts for the same input URL to their outcome.
+
+- `extractor_error` identifies an error during extraction. Check `extractor`, `message` and, for yt-dlp, `yt_dlp_extractor`. Another extractor or a retry may still succeed.
+- `archive_result` reports the item's `status` after processing a fresh, uncached item. A successful status can mean that only metadata was collected. `extracted_media_count` counts top-level media entries before enrichment and deduplication. `stored_media_count` counts how many of those entries have a storage URL. Neither count includes files added later by enrichers or formatters.
+
+For example, find completed attempts where no extracted media has a storage URL:
+
+```sh
+jq 'select(.event == "archive_result" and .stored_media_count == 0) | {url, trace, status}' archive.log
+```
+
+These counts do not verify file contents or show how many files the source originally contained. Treat logs as sensitive because they include input URLs.
 
 ### Logging to a file
 

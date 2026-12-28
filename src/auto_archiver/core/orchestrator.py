@@ -631,13 +631,17 @@ Here's how that would look: \n\nsteps:\n  extractors:\n  - [your_extractor_name_
 
         # 3 - call extractors until one succeeds
         for a in self.extractors:
-            logger.info(f"Trying extractor {a.name}")
-            try:
-                result.merge(a.download(result))
-                if result.is_success():
-                    break
-            except Exception as e:
-                logger.error(f"Extractor {a.name}: {e}: {traceback.format_exc()}")
+            with logger.contextualize(url=original_url, extractor=a.name):
+                logger.info(f"Trying extractor {a.name}")
+                try:
+                    result.merge(a.download(result))
+                    if result.is_success():
+                        break
+                except Exception as e:
+                    logger.error(f"Extractor {a.name}: {e}: {traceback.format_exc()}")
+
+        # Keep references to the extracted files so generated reports do not count as captures.
+        extracted_media = result.media.copy()
 
         # 4 - call enrichers to work with archived content
         for e in self.enrichers:
@@ -657,6 +661,14 @@ Here's how that would look: \n\nsteps:\n  extractors:\n  - [your_extractor_name_
 
         if result.is_empty():
             result.status = "nothing archived"
+
+        logger.bind(
+            event="archive_result",
+            url=original_url,
+            status=result.status,
+            extracted_media_count=len(extracted_media),
+            stored_media_count=sum(bool(media.urls) for media in extracted_media),
+        ).info("Finished archiving")
 
         # signal completion to databases and archivers
         for d in self.databases:

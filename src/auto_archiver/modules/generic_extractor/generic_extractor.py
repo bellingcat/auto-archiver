@@ -1,3 +1,4 @@
+import re
 import shutil
 import sys
 import datetime
@@ -27,6 +28,26 @@ from .dropin import GenericDropin
 
 class SkipYtdlp(Exception):
     pass
+
+
+class _YtdlpLogger:
+    """Route yt-dlp diagnostics through the current item's logging context."""
+
+    def debug(self, message):
+        # yt-dlp sends progress and verbose configuration here, even with --quiet.
+        pass
+
+    def warning(self, message):
+        logger.warning(self._message(message))
+
+    def error(self, message):
+        if message.strip():
+            logger.error(self._message(message))
+
+    @staticmethod
+    def _message(message):
+        # The item URL is already in context. Download URLs may contain signed tokens.
+        return re.sub(r"https?://\S+", "[URL]", message, flags=re.IGNORECASE)
 
 
 class GenericExtractor(Extractor):
@@ -514,7 +535,7 @@ class GenericExtractor(Extractor):
 
         except Exception as e:
             if info_extractor.IE_NAME == "generic":
-                # don't clutter the logs with issues about the 'generic' extractor not having a dropin
+                # yt-dlp reports errors through its logger. There is no generic dropin.
                 return False
 
             if not isinstance(e, SkipYtdlp):
@@ -632,13 +653,15 @@ class GenericExtractor(Extractor):
             ydl_options += self.ytdlp_args.split(" ")
 
         *_, validated_options = yt_dlp.parse_options(ydl_options)
+        validated_options["logger"] = _YtdlpLogger()
         ydl = yt_dlp.YoutubeDL(
             validated_options
         )  # allsubtitles and subtitleslangs not working as expected, so default lang is always "en"
 
         result: Metadata = None
         for info_extractor in self.suitable_extractors(url):
-            local_result: Metadata = self.download_for_extractor(info_extractor, url, ydl)
+            with logger.contextualize(yt_dlp_extractor=info_extractor.IE_NAME):
+                local_result: Metadata = self.download_for_extractor(info_extractor, url, ydl)
             if local_result:
                 result = result.merge(local_result) if result else local_result
         return result if result else False

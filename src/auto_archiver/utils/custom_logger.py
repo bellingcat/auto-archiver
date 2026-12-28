@@ -24,9 +24,23 @@ def extract_log_data(record):
     subset["loc"] = extract_location(record)
 
     # This is where logger.contextualize() parameters can be added to the output
-    for extra_key in ["trace", "url", "worksheet", "row"]:
-        if extra_val := record.get("extra", {}).get(extra_key):
+    for extra_key in (
+        "trace",
+        "url",
+        "worksheet",
+        "row",
+        "event",
+        "extractor",
+        "yt_dlp_extractor",
+        "status",
+        "extracted_media_count",
+        "stored_media_count",
+    ):
+        if (extra_val := record.get("extra", {}).get(extra_key)) is not None:
             subset[extra_key] = extra_val
+
+    if "extractor" in subset and subset["level"] == "ERROR":
+        subset["event"] = "extractor_error"
 
     subset["message"] = record["message"]
     if exception := record.get("exception"):
