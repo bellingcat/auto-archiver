@@ -13,6 +13,7 @@ from retrying import retry
 import re
 
 from auto_archiver.core import Metadata, BaseModule
+from auto_archiver.utils.misc import random_str
 from auto_archiver.utils.url import get_media_url_best_quality
 
 
@@ -84,7 +85,8 @@ class Extractor(BaseModule):
                 if orig_download:
                     return orig_download, best_quality_url
 
-        if not to_filename:
+        inferred_filename = not to_filename
+        if inferred_filename:
             to_filename = url.split("/")[-1].split("?")[0]
             if len(to_filename) > 64:
                 to_filename = to_filename[-64:]
@@ -104,6 +106,11 @@ class Extractor(BaseModule):
                 extension = mimetypes.guess_extension(content_type)
                 if extension:
                     to_filename += extension
+
+            # different URLs can end in the same name (e.g. all Bluesky images do), so don't overwrite earlier downloads
+            if inferred_filename and os.path.exists(to_filename):
+                name, extension = os.path.splitext(to_filename)
+                to_filename = f"{name}_{random_str(8)}{extension}"
 
             with open(to_filename, "wb") as f:
                 for chunk in d.iter_content(chunk_size=8192):

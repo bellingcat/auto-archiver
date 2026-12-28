@@ -158,11 +158,60 @@ class TestGenericExtractor(TestExtractorBase):
         assert any(Path(m.filename).suffix.lower() in video_exts for m in result.media)
         assert not any(Path(m.filename).suffix.lower() in {".ttml", ".vtt", ".srt"} for m in result.media)
 
+    @pytest.fixture
+    def mock_image_downloads(self, mocker):
+        # serves a different image for each URL
+        def get(url, **kwargs):
+            return mocker.Mock(headers={"Content-Type": "image/jpeg"}, iter_content=lambda chunk_size: [url.encode()])
+
+        return mocker.patch("auto_archiver.core.extractor.requests.get", side_effect=get)
+
+    def _read(self, filename):
+        with open(filename, "rb") as f:
+            return f.read().decode()
+
+    @pytest.mark.parametrize(
+        "urls",
+        [
+            ["https://example.com/before/1.jpg", "https://example.com/after/1.jpg"],
+            ["https://example.com/image?id=1", "https://example.com/image?id=2", "https://example.com/image?id=3"],
+        ],
+    )
+    def test_download_from_url_same_name(self, mock_image_downloads, urls):
+        filenames = [self.extractor.download_from_url(url) for url in urls]
+        assert [self._read(f) for f in filenames] == urls
+        assert all(f.endswith(".jpg") for f in filenames)
+
+    def test_download_from_url_given_name_is_kept(self, mock_image_downloads):
+        first = self.extractor.download_from_url("https://example.com/1.jpg", "chosen.jpg")
+        second = self.extractor.download_from_url("https://example.com/2.jpg", "chosen.jpg")
+        assert first == second == os.path.join(self.extractor.tmp_dir, "chosen.jpg")
+
+    def test_bluesky_keeps_all_images(self, mock_image_downloads):
+        cids = ["image-1", "image-2", "image-3", "image-4"]
+        post = {
+            "author": {"did": "did:plc:test", "handle": "example.com"},
+            "record": {
+                "text": "Four photos",
+                "createdAt": "2026-12-24T00:31:41Z",
+                "embed": {"images": [{"image": {"ref": {"$link": cid}}} for cid in cids]},
+            },
+        }
+        dropin = self.extractor.dropin_for_name("bluesky")
+        url = "https://bsky.app/profile/example.com/post/1"
+        result = dropin.create_metadata(post, None, self.extractor, url)
+        result.remove_duplicate_media_by_hash()  # runs before the media are stored
+        assert len(result.media) == 4
+        for media, cid in zip(result.media, cids):
+            assert f"cid={cid}&" in self._read(media.filename)
+
     @pytest.mark.download
     def test_bluesky_download_multiple_images(self, make_item):
         item = make_item("https://bsky.app/profile/bellingcat.com/post/3lffjoxcu7k2w")
         result = self.extractor.download(item)
         assert result is not False
+        result.remove_duplicate_media_by_hash()
+        assert len(result.media) == 2
 
     @pytest.mark.download
     def test_bluesky_download_single_image(self, make_item):
