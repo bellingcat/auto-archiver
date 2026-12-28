@@ -185,6 +185,24 @@ class TestMediaValidVideo:
         with patch("ffmpeg.probe", return_value=mock_streams):
             assert media.is_valid_video() is False
 
+    @pytest.mark.parametrize(
+        "probe,expected",
+        [
+            # WebM and MKV only report a duration for the container
+            ({"streams": [{"codec_name": "vp9"}], "format": {"duration": "5.008000"}}, True),
+            ({"streams": [{"codec_name": "vp9"}], "format": {}}, False),
+            # no video stream, e.g. an audio-only WebM
+            ({"streams": [], "format": {"duration": "5.008000"}}, False),
+            # an empty video stream is still invalid if the container has a duration
+            ({"streams": [{"duration_ts": 0}], "format": {"duration": "5.000000"}}, False),
+        ],
+    )
+    def test_is_valid_video_container_duration(self, probe, expected):
+        media = Media(filename="test.webm")
+
+        with patch("ffmpeg.probe", return_value=probe):
+            assert media.is_valid_video() is expected
+
     def test_is_valid_video_with_ffmpeg_error(self):
         media = Media(filename="test.mp4")
 

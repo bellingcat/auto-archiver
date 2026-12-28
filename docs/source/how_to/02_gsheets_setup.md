@@ -158,7 +158,7 @@ The Auto Archiver will archive  any URLs which have an empty 'status' column
 ### Viewing the Results after archiving
 
 With the `ghseet_feeder_db` installed, once you start running the Auto Archiver, it will update the "Archive status" column.
-The status will be set to "Archive in progress" once the archival starts. If the archival is stopped during a run, either manually or because an error is raised the status value should be cleared.
+The status will be set to "Archive in progress" once the archival starts. If you stop the archival during a run, the status value is cleared.
 
 ![A screenshot of a Google Spreadsheet with column headers defined as above, and several Youtube and Twitter URLs in the "Link" column. The auto archiver has added "archive in progress" to one of the status columns.](../../demo-progress.png)
 
@@ -167,6 +167,18 @@ The links are downloaded and archived, and the spreadsheet is updated to the fol
 ![A screenshot of a Google Spreadsheet with videos archived and metadata added per the description of the columns above.](../../demo-after.png)
 
 Note that the first row is skipped, as it is assumed to be a header row (`--gsheet_feeder_db.header=1` and you can change it if you use more rows above). Rows with an empty URL column, or a non-empty archive column are also skipped. All sheets in the document will be checked.
+
+When a URL is finished, the status column shows one of these values:
+
+| Status | Meaning |
+|--------|---------|
+| `<extractor>: success` | An extractor got the content, for example `telegram: success`. |
+| `no archiver` | No extractor got the content, but something else was saved, for example a screenshot from an enricher. |
+| `nothing archived` | No extractor got the content and nothing else was saved. |
+| `deleted_or_unavailable` | The platform says that the content was deleted or is not available. |
+| `Archive failed <reason>` | An unexpected error stopped the archival of this URL. Check the logs for details. |
+
+The status starts with `[cached]` if the result comes from an earlier archive of the same URL.
 
 The "archive location" link contains the path of the archived file, in local storage, S3, or in Google Drive.
 

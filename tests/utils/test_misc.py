@@ -1,6 +1,6 @@
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -9,6 +9,7 @@ from auto_archiver.utils.misc import (
     getattr_or,
     DateTimeEncoder,
     dump_payload,
+    get_current_timestamp,
     get_datetime_from_str,
     update_nested_dict,
     calculate_file_hash,
@@ -137,6 +138,22 @@ class TestMiscUtils:
     def test_timestamp_parsing(self, ts_input, utc, iso, expected_type):
         result = get_timestamp(ts_input, utc=utc, iso=iso)
         assert isinstance(result, expected_type)
+
+    @pytest.mark.parametrize(
+        "ts_input,expected",
+        [
+            ("2026-12-24T00:31:41+09:00", "2026-12-23T15:31:41+00:00"),
+            ("2026-12-23T15:31:41+00:00", "2026-12-23T15:31:41+00:00"),
+            ("2026-12-23T15:31:41", "2026-12-23T15:31:41+00:00"),
+            (1672574400, "2023-01-01T12:00:00+00:00"),
+        ],
+    )
+    def test_timestamp_is_converted_to_utc(self, ts_input, expected, kyiv_timezone):
+        assert get_timestamp(ts_input) == expected
+
+    def test_current_timestamp_is_utc(self, kyiv_timezone):
+        current = datetime.fromisoformat(get_current_timestamp())
+        assert abs(datetime.now(timezone.utc) - current) < timedelta(minutes=1)
 
     def test_invalid_timestamp_returns_none(self):
         assert get_timestamp("invalid-date") is None
