@@ -1,7 +1,7 @@
 [
   {
-    "id": "2026-12-21T06:10:31.698394+00:00_youtube_video_barebones",
-    "run_datetime": "2026-12-21T06:10:31.698394+00:00",
+    "id": "2026-12-28T06:10:42.012844+00:00_youtube_video_barebones",
+    "run_datetime": "2026-12-28T06:10:42.012844+00:00",
     "aa_version": "1.4.0",
     "platform_name": "youtube",
     "archive_url": "https://www.youtube.com/watch?v=J---aiyznGQ",
@@ -10,13 +10,13 @@
     "is_content_accessible": false,
     "is_content_archived": false,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:26.907801+00:00",
+      "_processed_at": "2026-12-28 06:10:37.278355+00:00",
       "url": "https://www.youtube.com/watch?v=J---aiyznGQ"
     }
   },
   {
-    "id": "2026-12-21T06:10:35.024816+00:00_tiktok_video_barebones",
-    "run_datetime": "2026-12-21T06:10:35.024816+00:00",
+    "id": "2026-12-28T06:10:46.447110+00:00_tiktok_video_barebones",
+    "run_datetime": "2026-12-28T06:10:46.447110+00:00",
     "aa_version": "1.4.0",
     "platform_name": "tiktok",
     "archive_url": "https://www.tiktok.com/@funnycats0ftiktok/video/7345101300750748970",
@@ -25,7 +25,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:33.744068+00:00",
+      "_processed_at": "2026-12-28 06:10:44.977799+00:00",
       "url": "https://www.tiktok.com/@funnycats0ftiktok/video/7345101300750748970",
       "title": "Part 39 | Funny cat videos #funnycats #funnyanimals #funnypets",
       "content": "Part 39 | Funny cat videos #funnycats #funnyanimals #funnypets",
@@ -41,7 +41,7 @@
       "view_count": 90800000,
       "like_count": 10500000,
       "repost_count": 500200,
-      "save_count": 1198682,
+      "save_count": 1198606,
       "webpage_url": "https://www.tiktok.com/@funnycats0ftiktok/video/7345101300750748970",
       "artist": "FunnyCatsofTiktok",
       "width": 1080,
@@ -52,8 +52,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:10:42.349731+00:00_bluesky_video_barebones",
-    "run_datetime": "2026-12-21T06:10:42.349731+00:00",
+    "id": "2026-12-28T06:10:52.769433+00:00_bluesky_video_barebones",
+    "run_datetime": "2026-12-28T06:10:52.769433+00:00",
     "aa_version": "1.4.0",
     "platform_name": "bluesky",
     "archive_url": "https://bsky.app/profile/bellingcat.com/post/3le2l4gsxlk2i",
@@ -62,7 +62,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:42.097640+00:00",
+      "_processed_at": "2026-12-28 06:10:52.614990+00:00",
       "url": "https://bsky.app/profile/bellingcat.com/post/3le2l4gsxlk2i",
       "title": "Bellingcat (@bellingcat.com)",
       "content": "This month's Bellingchat Premium is with @koltai.bsky.social, She reveals how she investigated a platform allowing users to create AI-generated child sexual abuse material and why it is crucial to investigate the people behind these services  https://www.patreon.com/posts/investigating-ai-118598321?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link",
@@ -87,8 +87,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:10:45.335012+00:00_bluesky_multi_image_barebones",
-    "run_datetime": "2026-12-21T06:10:45.335012+00:00",
+    "id": "2026-12-28T06:10:55.154543+00:00_bluesky_multi_image_barebones",
+    "run_datetime": "2026-12-28T06:10:55.154543+00:00",
     "aa_version": "1.4.0",
     "platform_name": "bluesky",
     "archive_url": "https://bsky.app/profile/bellingcat.com/post/3lffjoxcu7k2w",
@@ -97,7 +97,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:42.583198+00:00",
+      "_processed_at": "2026-12-28 06:10:53.041612+00:00",
       "url": "https://bsky.app/profile/bellingcat.com/post/3lffjoxcu7k2w",
       "title": "The satellite images below show an area in West Kalimantan, Indonesia known to have a concentration of bauxite mines. Band ratios show areas of potential bauxite mining activity in yellow in the false colour image that are hard to spot in the true colour image.",
       "timestamp": "2025-01-10 15:40:07.540000+00:00",
@@ -210,8 +210,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:10:47.244846+00:00_bluesky_single_image_barebones",
-    "run_datetime": "2026-12-21T06:10:47.244846+00:00",
+    "id": "2026-12-28T06:10:56.592943+00:00_bluesky_single_image_barebones",
+    "run_datetime": "2026-12-28T06:10:56.592943+00:00",
     "aa_version": "1.4.0",
     "platform_name": "bluesky",
     "archive_url": "https://bsky.app/profile/bellingcat.com/post/3lfn3hbcxgc2q",
@@ -220,7 +220,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:45.533949+00:00",
+      "_processed_at": "2026-12-28 06:10:55.407133+00:00",
       "url": "https://bsky.app/profile/bellingcat.com/post/3lfn3hbcxgc2q",
       "title": "How do you find a stolen piece of art? On Thursday 5pm CET/11am EST we explore the world of thieves, forgers and fraudsters with @sauterne.bsky.social, CEO of The Association for Research into Crimes against Art in the first Stage Talk of 2025. Join us: discord.gg/r88a4zcX?eve...",
       "timestamp": "2025-01-13 15:46:52.867000+00:00",
@@ -334,8 +334,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:10:47.938390+00:00_bluesky_text_only_barebones",
-    "run_datetime": "2026-12-21T06:10:47.938390+00:00",
+    "id": "2026-12-28T06:10:57.270433+00:00_bluesky_text_only_barebones",
+    "run_datetime": "2026-12-28T06:10:57.270433+00:00",
     "aa_version": "1.4.0",
     "platform_name": "bluesky",
     "archive_url": "https://bsky.app/profile/bellingcat.com/post/3lfphwmcs4c2z",
@@ -344,7 +344,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:47.509568+00:00",
+      "_processed_at": "2026-12-28 06:10:56.832551+00:00",
       "url": "https://bsky.app/profile/bellingcat.com/post/3lfphwmcs4c2z",
       "title": "Wildfires have been raging through Los Angeles, leaving behind widespread destruction across multiple neighbourhoods. At Bellingcat wanted to share some resources to help monitor the fires and the damage they leave behind. 🧵",
       "timestamp": "2025-01-14 14:35:32.093000+00:00",
@@ -392,8 +392,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:10:51.261158+00:00_twitter_video_barebones",
-    "run_datetime": "2026-12-21T06:10:51.261158+00:00",
+    "id": "2026-12-28T06:11:02.534928+00:00_twitter_video_barebones",
+    "run_datetime": "2026-12-28T06:11:02.534928+00:00",
     "aa_version": "1.4.0",
     "platform_name": "twitter",
     "archive_url": "https://x.com/bellingcat/status/1871552600346415571",
@@ -402,7 +402,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:50.980817+00:00",
+      "_processed_at": "2026-12-28 06:11:02.230290+00:00",
       "url": "https://x.com/bellingcat/status/1871552600346415571",
       "title": "Bellingcat - This month's Bellingchat Premium is with @KolinaKoltai. She reveals h...",
       "content": "This month's Bellingchat Premium is with @KolinaKoltai. She reveals how she investigated a platform allowing users to create AI-generated child sexual abuse material and explains why it's crucial to investigate the people behind these services https://t.co/SfBUq0hSD0 https://t.co/rIHx0WlKp8",
@@ -412,7 +412,7 @@
       "uploader": "Bellingcat",
       "uploader_id": "bellingcat",
       "uploader_url": "https://twitter.com/bellingcat",
-      "view_count": 43181,
+      "view_count": 43210,
       "like_count": 36,
       "repost_count": 18,
       "comment_count": 4,
@@ -429,8 +429,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:10:57.883558+00:00_twitter_sensitive_photo_barebones",
-    "run_datetime": "2026-12-21T06:10:57.883558+00:00",
+    "id": "2026-12-28T06:11:09.234522+00:00_twitter_sensitive_photo_barebones",
+    "run_datetime": "2026-12-28T06:11:09.234522+00:00",
     "aa_version": "1.4.0",
     "platform_name": "twitter",
     "archive_url": "https://x.com/SozinhoRamalho/status/1876710769913450647",
@@ -439,13 +439,13 @@
     "is_content_accessible": false,
     "is_content_archived": false,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:51.261221+00:00",
+      "_processed_at": "2026-12-28 06:11:02.535022+00:00",
       "url": "https://x.com/SozinhoRamalho/status/1876710769913450647"
     }
   },
   {
-    "id": "2026-12-21T06:10:58.522369+00:00_twitter_text_only_barebones",
-    "run_datetime": "2026-12-21T06:10:58.522369+00:00",
+    "id": "2026-12-28T06:11:09.885747+00:00_twitter_text_only_barebones",
+    "run_datetime": "2026-12-28T06:11:09.885747+00:00",
     "aa_version": "1.4.0",
     "platform_name": "twitter",
     "archive_url": "https://x.com/MeCookieMonster/status/1617921633456640001",
@@ -454,7 +454,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:58.423439+00:00",
+      "_processed_at": "2026-12-28 06:11:09.791028+00:00",
       "url": "https://x.com/MeCookieMonster/status/1617921633456640001",
       "author": "Cookie Monster",
       "title": "Cookie Monster - Onion rings are just vegetable donuts.",
@@ -466,22 +466,22 @@
         0,
         38
       ],
-      "favorite_count": 18416,
+      "favorite_count": 18408,
       "id_str": "1617921633456640001",
       "lang": "en",
       "quote_count": 475,
       "reply_count": 183,
-      "retweet_count": 3603,
+      "retweet_count": 3602,
       "user_id_str": "2372164754",
-      "view_count": 1141417,
+      "view_count": 1141426,
       "total_bytes": 0,
       "total_size": "0.0 bytes",
       "archive_duration_seconds": 0
     }
   },
   {
-    "id": "2026-12-21T06:10:58.918243+00:00_truthsocial_video_barebones",
-    "run_datetime": "2026-12-21T06:10:58.918243+00:00",
+    "id": "2026-12-28T06:11:10.299817+00:00_truthsocial_video_barebones",
+    "run_datetime": "2026-12-28T06:11:10.299817+00:00",
     "aa_version": "1.4.0",
     "platform_name": "truthsocial",
     "archive_url": "https://truthsocial.com/@DaynaTrueman/posts/110602446619561579",
@@ -490,13 +490,13 @@
     "is_content_accessible": false,
     "is_content_archived": false,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:58.522403+00:00",
+      "_processed_at": "2026-12-28 06:11:09.885788+00:00",
       "url": "https://truthsocial.com/@DaynaTrueman/posts/110602446619561579"
     }
   },
   {
-    "id": "2026-12-21T06:10:59.263624+00:00_truthsocial_text_only_barebones",
-    "run_datetime": "2026-12-21T06:10:59.263624+00:00",
+    "id": "2026-12-28T06:11:10.700414+00:00_truthsocial_text_only_barebones",
+    "run_datetime": "2026-12-28T06:11:10.700414+00:00",
     "aa_version": "1.4.0",
     "platform_name": "truthsocial",
     "archive_url": "https://truthsocial.com/@bbcnewa/posts/109598702184774628",
@@ -505,13 +505,13 @@
     "is_content_accessible": false,
     "is_content_archived": false,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:58.918304+00:00",
+      "_processed_at": "2026-12-28 06:11:10.299848+00:00",
       "url": "https://truthsocial.com/@bbcnewa/posts/109598702184774628"
     }
   },
   {
-    "id": "2026-12-21T06:10:59.617208+00:00_truthsocial_image_barebones",
-    "run_datetime": "2026-12-21T06:10:59.617208+00:00",
+    "id": "2026-12-28T06:11:11.096245+00:00_truthsocial_image_barebones",
+    "run_datetime": "2026-12-28T06:11:11.096245+00:00",
     "aa_version": "1.4.0",
     "platform_name": "truthsocial",
     "archive_url": "https://truthsocial.com/@mariabartiromo/posts/113861116433335006",
@@ -520,13 +520,13 @@
     "is_content_accessible": false,
     "is_content_archived": false,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:59.263653+00:00",
+      "_processed_at": "2026-12-28 06:11:10.700453+00:00",
       "url": "https://truthsocial.com/@mariabartiromo/posts/113861116433335006"
     }
   },
   {
-    "id": "2026-12-21T06:11:00.005628+00:00_truthsocial_multi_image_barebones",
-    "run_datetime": "2026-12-21T06:11:00.005628+00:00",
+    "id": "2026-12-28T06:11:11.546056+00:00_truthsocial_multi_image_barebones",
+    "run_datetime": "2026-12-28T06:11:11.546056+00:00",
     "aa_version": "1.4.0",
     "platform_name": "truthsocial",
     "archive_url": "https://truthsocial.com/@trrth/posts/113861302149349135",
@@ -535,13 +535,13 @@
     "is_content_accessible": false,
     "is_content_archived": false,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:10:59.617237+00:00",
+      "_processed_at": "2026-12-28 06:11:11.096285+00:00",
       "url": "https://truthsocial.com/@trrth/posts/113861302149349135"
     }
   },
   {
-    "id": "2026-12-21T06:11:03.251776+00:00_facebook_video_barebones",
-    "run_datetime": "2026-12-21T06:11:03.251776+00:00",
+    "id": "2026-12-28T06:11:14.313865+00:00_facebook_video_barebones",
+    "run_datetime": "2026-12-28T06:11:14.313865+00:00",
     "aa_version": "1.4.0",
     "platform_name": "facebook",
     "archive_url": "https://www.facebook.com/bellingcat/videos/588371253839133",
@@ -550,7 +550,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:02.286120+00:00",
+      "_processed_at": "2026-12-28 06:11:13.462815+00:00",
       "url": "https://www.facebook.com/bellingcat/videos/588371253839133",
       "title": "1.3K views · 16 reactions | This month's Bellingchat Premium is with Kolina Koltai. She reveals how she investigated a platform allowing users to create AI-generated child sexual abuse material and explains why it's crucial to investigate the people behind these services. https://www.patreon.com/posts/investigating-ai-118598321?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link | Bellingcat",
       "content": "This month's Bellingchat Premium is with Kolina Koltai. She reveals how she investigated a platform allowing users to create AI-generated child sexual abuse material and explains why it's crucial to investigate the people behind these services. https://www.patreon.com/posts/investigating-ai-118598321?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link",
@@ -558,7 +558,7 @@
       "upload_date": "2024-12-24 00:00:00+00:00",
       "uploader": "Bellingcat",
       "uploader_id": "100057299682816",
-      "view_count": 428,
+      "view_count": 429,
       "duration": 33.99,
       "id": "588371253839133",
       "webpage_url": "https://www.facebook.com/bellingcat/videos/588371253839133",
@@ -571,8 +571,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:05.901336+00:00_facebook_image_barebones",
-    "run_datetime": "2026-12-21T06:11:05.901336+00:00",
+    "id": "2026-12-28T06:11:16.472208+00:00_facebook_image_barebones",
+    "run_datetime": "2026-12-28T06:11:16.472208+00:00",
     "aa_version": "1.4.0",
     "platform_name": "facebook",
     "archive_url": "https://www.facebook.com/BylineFest/photos/t.100057299682816/927879487315946/",
@@ -581,7 +581,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:04.019841+00:00",
+      "_processed_at": "2026-12-28 06:11:14.915911+00:00",
       "url": "https://www.facebook.com/BylineFest/photos/t.100057299682816/927879487315946/",
       "content": "Log into Facebook to start sharing and connecting with your friends, family, and people you know.",
       "title": "Log into Facebook",
@@ -593,8 +593,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:11.497451+00:00_facebook_text_only_barebones",
-    "run_datetime": "2026-12-21T06:11:11.497451+00:00",
+    "id": "2026-12-28T06:11:22.383688+00:00_facebook_text_only_barebones",
+    "run_datetime": "2026-12-28T06:11:22.383688+00:00",
     "aa_version": "1.4.0",
     "platform_name": "facebook",
     "archive_url": "https://www.facebook.com/bellingcat/posts/pfbid02rzpwZxAZ8bLkAX8NvHv4DWAidFaqAUfJMbo9vWkpwxL7uMUWzWMiizXLWRSjwihVl",
@@ -603,22 +603,22 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:08.597966+00:00",
+      "_processed_at": "2026-12-28 06:11:19.235935+00:00",
       "url": "https://www.facebook.com/bellingcat/posts/pfbid02rzpwZxAZ8bLkAX8NvHv4DWAidFaqAUfJMbo9vWkpwxL7uMUWzWMiizXLWRSjwihVl",
       "content": "Bellingcat researcher Kolina Koltai delves deeper into Clothoff. The app notorious for generating non-consensual deepfake pornography now claims it is...",
       "title": "Bellingcat",
       "author": "Bellingcat",
       "description": "Bellingcat researcher Kolina Koltai delves deeper into Clothoff. The app notorious for generating non-consensual deepfake pornography now claims it is...",
       "uploader": "Bellingcat",
-      "view_count": 2286,
+      "view_count": 2295,
       "total_bytes": 57769,
       "total_size": "56.4 KB",
-      "archive_duration_seconds": 2
+      "archive_duration_seconds": 3
     }
   },
   {
-    "id": "2026-12-21T06:11:15.493714+00:00_instagram_video_barebones",
-    "run_datetime": "2026-12-21T06:11:15.493714+00:00",
+    "id": "2026-12-28T06:11:26.399439+00:00_instagram_video_barebones",
+    "run_datetime": "2026-12-28T06:11:26.399439+00:00",
     "aa_version": "1.4.0",
     "platform_name": "instagram",
     "archive_url": "https://www.instagram.com/reel/Chunk8-jurw/",
@@ -627,7 +627,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:14.183840+00:00",
+      "_processed_at": "2026-12-28 06:11:25.091485+00:00",
       "url": "https://www.instagram.com/reel/Chunk8-jurw/",
       "title": "Video by instagram",
       "content": "“Gingerton”\n\n@august_thegingercat (August) loves dressing up and posing for the camera. “Most of her clothes are made by her grandmother, who designs all her outfits,” says Imlinenla, August’s human. “We always try to get inspiration from movies or actresses, even though the designs are not that accurate.” 😸\n\n#WeeklyFluff\n\nReel by @august_thegingercat\nMusic by @amaria_bb",
@@ -637,8 +637,8 @@
       "channel": "instagram",
       "uploader_id": "25025320",
       "uploader": "Instagram",
-      "like_count": 969172,
-      "comment_count": 15631,
+      "like_count": 968332,
+      "comment_count": 15613,
       "comments": [
         {
           "author": "jeannette.vazquez.731",
@@ -748,8 +748,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:18.900028+00:00_telegram_video_barebones",
-    "run_datetime": "2026-12-21T06:11:18.900028+00:00",
+    "id": "2026-12-28T06:11:29.830680+00:00_telegram_video_barebones",
+    "run_datetime": "2026-12-28T06:11:29.830680+00:00",
     "aa_version": "1.4.0",
     "platform_name": "telegram",
     "archive_url": "https://t.me/europa_press/613",
@@ -758,7 +758,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:17.986095+00:00",
+      "_processed_at": "2026-12-28 06:11:28.901668+00:00",
       "url": "https://t.me/europa_press/613",
       "title": "Así de rápido fluye la lava en La Palma. Las autoridades destacan el \"importante\" avance de la colada sur (un kilómetro y medio en solo 24 horas), que va hacia la costa quemando invernaderos y viviendas bit.ly/3pRQv9J",
       "content": "Así de rápido fluye la lava en La Palma. Las autoridades destacan el \"importante\" avance de la colada sur (un kilómetro y medio en solo 24 horas), que va hacia la costa quemando invernaderos y viviendas bit.ly/3pRQv9J",
@@ -774,8 +774,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:33.792734+00:00_vk_video_barebones",
-    "run_datetime": "2026-12-21T06:11:33.792734+00:00",
+    "id": "2026-12-28T06:11:45.130084+00:00_vk_video_barebones",
+    "run_datetime": "2026-12-28T06:11:45.130084+00:00",
     "aa_version": "1.4.0",
     "platform_name": "vk",
     "archive_url": "https://vk.com/video205387401_165548505",
@@ -784,7 +784,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:32.637758+00:00",
+      "_processed_at": "2026-12-28 06:11:43.963140+00:00",
       "url": "https://vk.com/video205387401_165548505",
       "title": "No name",
       "timestamp": "2013-07-20 23:48:28+00:00",
@@ -804,8 +804,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:35.803906+00:00_twitch_clip_barebones",
-    "run_datetime": "2026-12-21T06:11:35.803906+00:00",
+    "id": "2026-12-28T06:11:46.933920+00:00_twitch_clip_barebones",
+    "run_datetime": "2026-12-28T06:11:46.933920+00:00",
     "aa_version": "1.4.0",
     "platform_name": "twitch",
     "archive_url": "https://clips.twitch.tv/FaintLightGullWholeWheat",
@@ -814,20 +814,20 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:35.700834+00:00",
+      "_processed_at": "2026-12-28 06:11:46.802340+00:00",
       "url": "https://clips.twitch.tv/FaintLightGullWholeWheat",
       "title": "EA Play 2016 Live from the Novo Theatre",
       "timestamp": "2016-06-12 21:36:33+00:00",
       "upload_date": "2016-06-12 00:00:00+00:00",
       "id": "396245304",
       "duration": 32,
-      "view_count": 30710,
+      "view_count": 30911,
       "creators": [
         "EA",
         "EA"
       ],
       "channel": "EA",
-      "channel_follower_count": 443755,
+      "channel_follower_count": 443703,
       "uploader": "stereotype_",
       "uploader_id": "43566419",
       "webpage_url": "https://clips.twitch.tv/embed?clip=FaintLightGullWholeWheat&parent=meta.tag",
@@ -839,8 +839,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:38.467959+00:00_kick_clip_barebones",
-    "run_datetime": "2026-12-21T06:11:38.467959+00:00",
+    "id": "2026-12-28T06:11:49.543228+00:00_kick_clip_barebones",
+    "run_datetime": "2026-12-28T06:11:49.543228+00:00",
     "aa_version": "1.4.0",
     "platform_name": "kick",
     "archive_url": "https://kick.com/mxddy?clip=clip_01GYXVB5Y8PWAPWCWMSBCFB05X",
@@ -849,7 +849,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:38.267823+00:00",
+      "_processed_at": "2026-12-28 06:11:49.343164+00:00",
       "url": "https://kick.com/mxddy?clip=clip_01GYXVB5Y8PWAPWCWMSBCFB05X",
       "title": "Maddy detains Abd D:",
       "timestamp": "2023-04-26 03:57:33+00:00",
@@ -860,7 +860,7 @@
         "VALORANT"
       ],
       "duration": 35,
-      "view_count": 15896,
+      "view_count": 16080,
       "channel": "Mxddy",
       "uploader": "Mxddy",
       "uploader_id": "mxddy",
@@ -871,8 +871,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:47.625674+00:00_dailymotion_video_barebones",
-    "run_datetime": "2026-12-21T06:11:47.625674+00:00",
+    "id": "2026-12-28T06:11:57.740531+00:00_dailymotion_video_barebones",
+    "run_datetime": "2026-12-28T06:11:57.740531+00:00",
     "aa_version": "1.4.0",
     "platform_name": "dailymotion",
     "archive_url": "https://www.dailymotion.com/video/x3z49k",
@@ -881,7 +881,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:46.123188+00:00",
+      "_processed_at": "2026-12-28 06:11:55.941230+00:00",
       "url": "https://www.dailymotion.com/video/x3z49k",
       "title": "Squash (Rémi Gaillard)",
       "content": "Rémi qui aime beaucoup le sport s'essaye au squash...\nL'aventure continue sur www.nimportequi.com",
@@ -906,7 +906,7 @@
       "view_count": 216,
       "like_count": 320,
       "webpage_url": "https://www.dailymotion.com/video/x3z49k",
-      "manifest_url": "https://cdndirector.dailymotion.com/cdn/manifest/video/x3z49k.m3u8?sec=wd6HHDfBFMe8CNW1wQjP5puQKBqKhtUWnts1mK8Ktw0g26wWlx7CtCsUH2F09XYbv_rhWwISKLVG5SEkynXPCA&dmTs=713970&dmV1st=835ADB0F563461958CB07E22750DEF75",
+      "manifest_url": "https://cdndirector.dailymotion.com/cdn/manifest/video/x3z49k.m3u8?sec=Y4gsqy-fU0q_otIXJB8lYsdx8spHd77ZG2fdwGzdmGD0g5V2XtL6Z59laEcwYJfox313NhTaJmhIFd59dWddCQ&dmTs=428314&dmV1st=4241BF67378E7C5FA99B2BB028AE1E3D",
       "width": 480,
       "height": 384,
       "total_bytes": 6826567,
@@ -915,8 +915,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:49.793076+00:00_streamable_video_barebones",
-    "run_datetime": "2026-12-21T06:11:49.793076+00:00",
+    "id": "2026-12-28T06:11:59.432915+00:00_streamable_video_barebones",
+    "run_datetime": "2026-12-28T06:11:59.432915+00:00",
     "aa_version": "1.4.0",
     "platform_name": "streamable",
     "archive_url": "https://streamable.com/dnd1",
@@ -925,7 +925,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:49.618273+00:00",
+      "_processed_at": "2026-12-28 06:11:59.262131+00:00",
       "url": "https://streamable.com/dnd1",
       "title": "Watch dnd1 | Streamable",
       "content": "Watch this video on Streamable.",
@@ -933,7 +933,7 @@
       "upload_date": "2016-02-08 00:00:00+00:00",
       "id": "dnd1",
       "duration": 61.516,
-      "view_count": 2297,
+      "view_count": 2652,
       "webpage_url": "https://streamable.com/dnd1",
       "width": 1280,
       "height": 720,
@@ -944,8 +944,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:11:53.786739+00:00_bitchute_video_barebones",
-    "run_datetime": "2026-12-21T06:11:53.786739+00:00",
+    "id": "2026-12-28T06:12:03.468109+00:00_bitchute_video_barebones",
+    "run_datetime": "2026-12-28T06:12:03.468109+00:00",
     "aa_version": "1.4.0",
     "platform_name": "bitchute",
     "archive_url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
@@ -954,7 +954,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:11:53.740129+00:00",
+      "_processed_at": "2026-12-28 06:12:03.420547+00:00",
       "url": "https://www.bitchute.com/video/UGlrF9o9b-Q/",
       "title": "This is the first video on #BitChute !",
       "content": "This is a sample video we are using for testing as we don't have any of our own (yet)Making sure editing video descriptions",
@@ -965,7 +965,7 @@
       "uploader_id": "I5NgtHZn9vPj",
       "uploader_url": "https://www.bitchute.com/profile/I5NgtHZn9vPj/",
       "duration": 16,
-      "view_count": 64616,
+      "view_count": 66080,
       "uploader": "BitChute",
       "id": "UGlrF9o9b-Q",
       "webpage_url": "https://www.bitchute.com/embed/UGlrF9o9b-Q",
@@ -975,8 +975,8 @@
     }
   },
   {
-    "id": "2026-12-21T06:12:00.690879+00:00_soundcloud_audio_barebones",
-    "run_datetime": "2026-12-21T06:12:00.690879+00:00",
+    "id": "2026-12-28T06:12:08.391638+00:00_soundcloud_audio_barebones",
+    "run_datetime": "2026-12-28T06:12:08.391638+00:00",
     "aa_version": "1.4.0",
     "platform_name": "soundcloud",
     "archive_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
@@ -985,7 +985,7 @@
     "is_content_accessible": true,
     "is_content_archived": true,
     "current_metadata": {
-      "_processed_at": "2026-12-21 06:12:00.637409+00:00",
+      "_processed_at": "2026-12-28 06:12:08.289886+00:00",
       "url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
       "title": "Lostin Powers - She so Heavy (SneakPreview) Adrian Ackers Blueprint 1",
       "content": "No Downloads untill we record the finished version this weekend, i was too pumped n i had to post it , earl is prolly gonna b hella p.o'd",
@@ -998,7 +998,7 @@
       "duration": 143.206,
       "webpage_url": "https://soundcloud.com/ethmusic/lostin-powers-she-so-heavy",
       "license": "all-rights-reserved",
-      "view_count": 36308,
+      "view_count": 36313,
       "like_count": 2,
       "comment_count": 1,
       "modified_timestamp": 1350184468,
