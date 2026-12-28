@@ -4,6 +4,7 @@ pytest conftest file, for shared fixtures and configuration
 
 import os
 import pickle
+import time
 from datetime import datetime, timezone
 from tempfile import TemporaryDirectory
 from typing import Dict, Tuple
@@ -91,6 +92,16 @@ def check_hash():
             assert hash == hashlib.sha256(buf).hexdigest()
 
     return _check_hash
+
+
+@pytest.fixture
+def kyiv_timezone(monkeypatch):
+    # run the test on a machine that is not on UTC
+    monkeypatch.setenv("TZ", "Europe/Kyiv")
+    time.tzset()
+    yield
+    monkeypatch.undo()
+    time.tzset()
 
 
 @pytest.fixture
