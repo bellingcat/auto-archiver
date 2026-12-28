@@ -94,6 +94,7 @@ class WaczExtractorEnricher(Enricher, Extractor):
                 "The WACZ enricher / Browsertrix does not support using the 'authentication' information for logging in. You should consider creating a Browser Profile for WACZ archiving. More information: https://auto-archiver.readthedocs.io/en/latest/modules/autogen/extractor/wacz_extractor_enricher.html#browsertrix-profiles"
             )
 
+        profile_copy = None
         # call docker if explicitly enabled or we are running on the host (not in docker)
         if self.use_docker:
             logger.debug("Generating WACZ in Docker")
@@ -112,9 +113,7 @@ class WaczExtractorEnricher(Enricher, Extractor):
 
             if self.profile:
                 profile_file = f"profile-{crawl_id}.tar.gz"
-                profile_fn = os.path.join(browsertrix_home_container, profile_file)
-                logger.debug(f"Copying {self.profile} to {profile_fn}")
-                shutil.copyfile(self.profile, profile_fn)
+                profile_copy = os.path.join(browsertrix_home_container, profile_file)
                 cmd.extend(["--profile", os.path.join("/crawls", profile_file)])
 
         else:
@@ -124,6 +123,10 @@ class WaczExtractorEnricher(Enricher, Extractor):
                 cmd.extend(["--profile", os.path.join("/app", str(self.profile))])
 
         try:
+            if profile_copy:
+                logger.debug(f"Copying {self.profile} to {profile_copy}")
+                shutil.copyfile(self.profile, profile_copy)
+
             logger.info(f"Running browsertrix-crawler: {' '.join(cmd)}")
             my_env = os.environ.copy()
             if self.proxy_server:
@@ -137,6 +140,10 @@ class WaczExtractorEnricher(Enricher, Extractor):
         except Exception as e:
             logger.error(f"WACZ generation failed: {e}")
             return False
+        finally:
+            # the copy is only needed during the crawl, and is not covered by cleanup()
+            if profile_copy and os.path.exists(profile_copy):
+                os.remove(profile_copy)
 
         if self.docker_in_docker:
             wacz_fn = os.path.join(crawl_cwd_dind, "collections", collection, f"{collection}.wacz")
